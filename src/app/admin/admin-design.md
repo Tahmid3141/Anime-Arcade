@@ -1,0 +1,3 @@
+# Admin Page Design Override
+
+The CMS is an operational editing desk, not a marketing landing page. Reduce decorative motion; prioritize dense information, strong labels, clear save states, and predictable form layout. Keep the same obsidian/ink/cyan/red system, 8px spacing rhythm, JetBrains Mono metadata and Plus Jakarta Sans controls. Tables and editor forms may scroll horizontally only inside their own panel; the page itself must never overflow. Every action has visible text, every select/input has a label, and status changes are explicit. Destructive operations require a confirmation step if exposed in future iterations.
