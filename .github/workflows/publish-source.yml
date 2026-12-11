@@ -1,0 +1,32 @@
+name: Publish Anime Arcade 2.0 source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bundle/portfolio.tar.xz.b64"
+
+permissions:
+  contents: write
+
+jobs:
+  expand-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Expand complete Next.js project at repository root
+        shell: bash
+        run: |
+          set -euo pipefail
+          base64 --decode bundle/portfolio.tar.xz.b64 > /tmp/portfolio.tar.xz
+          tar -tJf /tmp/portfolio.tar.xz >/dev/null
+          tar -xJf /tmp/portfolio.tar.xz -C /tmp
+          test -f /tmp/anime-arcade-2/package.json
+          cp -a /tmp/anime-arcade-2/. .
+          rm -rf bundle bootstrap
+          rm -f .github/workflows/expand-bundle.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish complete Anime Arcade 2.0 portfolio source"
+          git push
